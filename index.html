@@ -96,12 +96,16 @@ a{color:inherit}
 @keyframes faceIn{to{opacity:1}}
 @keyframes look{0%,40%{opacity:1}48%,78%{opacity:0}86%,100%{opacity:1}}
 .p-vid{display:none}
-.walker.vid{aspect-ratio:9/16;height:94vh;transform:none;animation:none}
+.walker.vid{aspect-ratio:400/890;height:97vh;transform:none;animation:none}
+.p-arms{display:none}
+.walker.vid .p-arms{display:block;position:absolute;left:50%;bottom:0;height:100%;width:auto;max-width:none;inset:auto auto 0 50%;transform:translateX(-55.7%);opacity:0;transition:opacity .6s ease .45s;object-fit:contain}
+.walker.vid .p-vid{transition:transform 1s cubic-bezier(.5,0,.2,1),opacity .5s ease .55s;transform-origin:50% 0}
+.walker.vid.end .p-vid{transform:scale(1.9);opacity:0}
+.walker.vid.end .p-arms{opacity:1}
 .walker.vid .bob{display:none}
 .walker.vid .p-vid{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:bottom}
-.walker.vid .bubble{right:72%;top:16vh}
+.walker.vid .bubble{right:90%;top:14vh}
 .walker.vid .shadow{width:30%}
-.desk-vid{width:100%;max-width:400px;aspect-ratio:9/16;max-height:64vh;object-fit:cover;border-radius:28px;border:6px solid #fff;box-shadow:0 30px 70px rgba(78,20,36,.25);transform:rotate(2deg)}
 .shadow{position:absolute;bottom:0;left:50%;width:46%;height:26px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(0,0,0,.35),transparent);opacity:0;animation:fade .6s ease 4s forwards}
 
 /* speech bubble + voice */
@@ -123,11 +127,6 @@ a{color:inherit}
 .scrollcue{position:absolute;left:32px;bottom:22px;z-index:4;opacity:0;animation:fade .8s ease 3.4s forwards}
 
 /* ---------- ABOUT ---------- */
-.about{position:relative;background:var(--ink);padding:130px 0 120px;overflow:hidden}
-.about .grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}
-.seat{position:relative}
-.seat::before{content:"";position:absolute;inset:12% 6% 0;border-radius:50% 50% 24px 24px;background:radial-gradient(circle at 50% 40%,rgba(226,166,174,.22),rgba(226,166,174,0) 65%)}
-.seat img{position:relative;width:100%;max-height:80vh;object-fit:contain}
 .lbl{color:var(--y);display:flex;align-items:center;gap:10px;margin-bottom:18px}
 .lbl::before{content:"";width:28px;height:2px;background:currentColor}
 .h2{font-family:var(--disp);font-weight:400;text-transform:uppercase;font-size:clamp(46px,5.6vw,86px);line-height:.95}
@@ -142,13 +141,23 @@ a{color:inherit}
 .tile svg polyline{fill:none;stroke:var(--y);stroke-width:2;stroke-dasharray:200;stroke-dashoffset:200;transition:stroke-dashoffset 1.6s ease .3s}
 .tile.in svg polyline{stroke-dashoffset:0}
 
-/* ---------- WORK (sticky 01/03) ---------- */
-.work{position:relative;background:var(--blush);color:var(--ink);height:330vh;clip-path:polygon(0 4vw,100% 0,100% 100%,0 100%);margin-top:-4vw}
-.work-pin{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;grid-template-columns:1fr 1fr .8fr;align-items:center;gap:28px;padding:80px 32px 0;max-width:1400px;margin:0 auto}
-.work-head{position:absolute;top:96px;left:32px;right:32px;display:flex;justify-content:space-between;align-items:baseline}
-.work-head .count{font-family:var(--disp);font-size:56px;line-height:1}
-.work-head .count small{font-size:24px;opacity:.5}
-.proj-stack{grid-column:span 2;display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center}
+/* ---------- PROFILE + WORK (merged) ---------- */
+.work{position:relative;background:var(--blush);color:var(--ink);height:300vh}
+.work-pin{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;grid-template-columns:.78fr 1.6fr;align-items:center;gap:44px;padding:84px 32px 20px;max-width:1440px;margin:0 auto}
+.prof{display:grid;grid-template-columns:150px 1fr;column-gap:18px;align-items:start}
+.prof .desk-vid{grid-row:span 3;width:150px;aspect-ratio:3/4;object-fit:cover;object-position:50% 40%;border-radius:20px;border:5px solid #fff;box-shadow:0 20px 50px rgba(78,20,36,.22);transform:rotate(-2deg)}
+.prof .lbl{color:var(--merlot);margin-bottom:8px}
+.pr-h{font-size:clamp(28px,2.5vw,40px)}.pr-h em{color:var(--merlot)}
+.prof .bio{grid-column:1/-1;font-size:15px;line-height:1.55;color:#5a3a42;margin:18px 0 16px}
+.prof .bio b{color:var(--ink)}
+.prof .tiles{grid-column:1/-1;grid-template-columns:1fr 1fr;gap:10px}
+.prof .tile{padding:14px 14px 12px;background:linear-gradient(160deg,var(--wine),#33101B)}
+.prof .tile .n{font-size:34px}.prof .tile .t{min-height:0;font-size:12.5px;color:#E6D3D4}
+.wright{position:relative;display:flex;flex-direction:column;gap:22px}
+.work-head{display:flex;justify-content:space-between;align-items:baseline}
+.work-head .count{font-family:var(--disp);font-size:52px;line-height:1}
+.work-head .count small{font-size:22px;opacity:.5}
+.proj-stack{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
 .proj{grid-column:1;grid-row:1;align-self:stretch}
 .wdg{grid-column:2;grid-row:1}
 .proj,.wdg{position:relative;opacity:0;transform:translateY(40px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.2,1);pointer-events:none}
@@ -163,8 +172,7 @@ a{color:inherit}
 .proj .more{margin-top:auto;padding-top:16px;font-weight:700;font-size:14px;display:flex;gap:16px;flex-wrap:wrap}
 .wdg{background:linear-gradient(160deg,var(--wine),#33101B);color:var(--blush);border-radius:24px;padding:26px;transform:translateY(40px) rotate(-3deg);box-shadow:0 30px 70px rgba(0,0,0,.3)}
 .wdg.on{transform:rotate(-3deg)}
-.desk{align-self:center;height:100%;display:flex;align-items:center;justify-content:center;padding-top:150px}
-.dots{position:absolute;left:32px;bottom:30px;display:flex;gap:8px}
+.dots{position:absolute;right:32px;bottom:26px;display:flex;gap:8px}
 .dots i{width:34px;height:5px;border-radius:3px;background:rgba(78,20,36,.18);transition:.3s}
 .dots i.on{background:var(--wine);width:60px}
 /* widgets */
@@ -203,7 +211,7 @@ a{color:inherit}
 .arrows{display:flex;gap:10px}
 .arrows button{width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:none;color:#fff;font-size:20px;cursor:pointer;transition:.2s}
 .arrows button:hover{background:var(--y);color:var(--ink);border-color:var(--y)}
-.rail{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px max(32px,calc((100vw - 1240px)/2 + 32px)) 30px;scrollbar-width:none;perspective:1400px}
+.rail{display:flex;gap:20px;overflow-x:auto;padding:20px max(32px,calc((100vw - 1240px)/2 + 32px)) 30px;scrollbar-width:none;perspective:1400px}
 .rail::-webkit-scrollbar{display:none}
 .vc{flex:0 0 360px;scroll-snap-align:start;background:linear-gradient(165deg,#2C121D,#1C0A11);border:1px solid rgba(243,229,228,.1);border-radius:24px;overflow:hidden;
   opacity:0;transform:translateX(140px) rotateY(-28deg);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
@@ -346,10 +354,39 @@ a{color:inherit}
 .ct-l p{font-size:22px;font-weight:600;line-height:1.4;max-width:340px}
 .foot{position:absolute;left:32px;bottom:14px;text-align:left;font-size:12.5px;font-weight:600;z-index:3;opacity:.75}
 
+/* ---------- compact pass (10 Dec) ---------- */
+.people{padding:100px 0 0}
+.people .intro{font-size:17px;margin-top:14px}
+.pgrid{margin-top:30px;gap:12px}
+.pc{padding:18px 20px}.pc .n{font-size:42px}.pc h4{font-size:15.5px;margin:6px 0 4px}.pc p{font-size:13px}
+.events{margin-top:18px}.events span{font-size:12.5px;padding:6px 12px}
+.marq{margin-top:36px;padding-bottom:40px}.mph{height:180px}
+.path{height:240vh}
+.orbit{padding:80px 0 0}
+.ostage{width:min(600px,100%);margin:-10px auto 0}
+.pill span{font-size:12.5px;padding:7px 12px}
+.ostage .me{height:70%}
+.cred{padding:100px 0 90px}
+.cred-top{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:end}
+.cnt{margin-top:0}
+.car-wrap{height:330px;margin:20px 0 10px}
+.cc{transform:rotateY(var(--i)) translateZ(360px)}
+.car{width:220px;height:156px;margin:-78px 0 0 -110px}
+.rows{grid-template-columns:1fr 1fr;gap:10px}
+.row{grid-template-columns:62px 1fr auto;gap:12px;padding:12px 16px}
+.row h4{font-size:14.5px}.row p{font-size:12.5px}
+.otc{margin-top:70px}
+.h3o{font-family:var(--disp);font-weight:400;text-transform:uppercase;font-size:clamp(32px,3.4vw,52px);line-height:1}
+.h3o em{font-style:normal;color:var(--merlot)}
+.otc .lbl{color:var(--merlot)}
+.otc .flips{margin-top:24px}
+.otc .flip{height:210px}.otc .ff .n{font-size:44px}.otc .fb{font-size:14px}
+.otc .c3 .ff,.otc .c3 .fb{background:var(--blush);border:1px solid #ecd9d9}
+
 /* ---------- responsive ---------- */
 @media (max-width:1100px){
   .tiles{grid-template-columns:repeat(2,1fr)}
-  .work-pin{grid-template-columns:1fr 1fr}.desk{display:none}
+  .work-pin{grid-template-columns:.9fr 1.3fr;gap:26px}.proj-stack{grid-template-columns:1fr}.wdg{display:none!important}
 }
 @media (max-width:860px){
   .wrap{padding:0 20px}
@@ -363,9 +400,8 @@ a{color:inherit}
   .bubble{right:3%;left:auto;top:auto;bottom:5vh;width:230px}
   .bubble p{font-size:13.5px}
   .scrollcue{display:none}
-  .about{padding:100px 0 80px}
-  .about .grid{grid-template-columns:1fr}
-  .seat{max-width:340px;margin:0 auto}
+  .prof{margin-bottom:46px}.prof .desk-vid{width:120px}.prof{grid-template-columns:120px 1fr}
+  .wdg{display:block!important}
   .work{height:auto;clip-path:none;margin-top:0;padding:90px 0 60px}
   .work-pin{position:relative;height:auto;display:block;padding:0 20px}
   .work-head{position:relative;top:0;left:0;right:0;margin-bottom:24px}
@@ -408,6 +444,22 @@ a{color:inherit}
   *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}
   .ld{display:none}
 }
+
+@media (max-width:860px){
+  .cred-top{grid-template-columns:1fr;gap:20px}
+  .rows{grid-template-columns:1fr}
+  .row{grid-template-columns:1fr}
+  .otc .flip{height:200px}
+  .path{height:auto}
+}
+
+.ct-me{position:relative}
+.ct-arrow{position:absolute;right:-150px;top:22%;width:220px;height:120px;z-index:3;stroke-dashoffset:0;animation:nudge 1.6s ease-in-out infinite}
+.ct-tip{position:absolute;right:-170px;top:calc(22% - 26px);color:var(--rose);font-size:12px;letter-spacing:.12em;z-index:3}
+@keyframes nudge{50%{transform:translateX(10px)}}
+.ct-card{box-shadow:0 0 0 1px rgba(226,166,174,.25),0 30px 80px rgba(0,0,0,.35);animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 2px rgba(226,166,174,.6),0 30px 80px rgba(0,0,0,.35)}}
+@media (max-width:860px){.ct-arrow,.ct-tip{display:none}}
 </style>
 </head>
 <body>
@@ -421,8 +473,7 @@ a{color:inherit}
 
 <nav class="nav" id="nav" aria-label="Sections">
   <span class="rk">RK</span>
-  <a href="#profile">Profile</a>
-  <a href="#work">Work</a>
+  <a href="#work">Profile</a>
   <a href="#ventures">Ventures</a>
   <a href="#people">People</a>
   <a href="#proof">Proof</a>
@@ -435,7 +486,6 @@ a{color:inherit}
   <div class="hero-name" aria-hidden="true">RUCHA</div>
   <div class="hero-in">
     <div class="hero-copy">
-      <div class="hero-chips"><span class="chip"><i></i>Open to Founder's Office roles</span></div>
       <h1><span>Runs the numbers.</span><span>Reads the room.</span></h1>
       <p class="sub">A Founder's Office operator with an HR edge. At Citi I halved case turnaround and led 250+ volunteers. Outside it, I co-run a 4.77★ Airbnb and built my own product, Unposted.</p>
       <div class="btns">
@@ -447,9 +497,10 @@ a{color:inherit}
       <div class="walker">
         <div class="bob">
           <img class="p-turn" src="img/pose/standing-turn.webp" alt="Rucha Khandagale in a black suit and red shirt">
-          <img class="p-front" src="img/pose/standing-front.webp" alt="" aria-hidden="true">
+          <img class="p-front" src="img/pose/arms-crossed.webp" alt="" aria-hidden="true">
         </div>
         <video class="p-vid" id="walkvid" muted playsinline preload="auto" aria-hidden="true"><source src="img/walk-in.webm" type="video/webm"></video>
+        <img class="p-arms" src="img/pose/arms-crossed.webp" alt="" aria-hidden="true">
         <div class="shadow"></div>
         <div class="bubble" role="note">
           <div class="who"><span class="mono">Rucha</span><span class="mono">● live</span></div>
@@ -465,32 +516,26 @@ a{color:inherit}
   <div class="scrollcue mono">Scroll ↓</div>
 </header>
 
-<!-- 2 · PROFILE: she sits down and tells you who she is -->
-<section class="about" id="profile">
-  <div class="wrap grid">
-    <div class="seat rv"><img src="img/pose/seated-armchair.webp" alt="Rucha seated in an armchair, smiling" loading="lazy"></div>
-    <div>
-      <div class="lbl mono rv">Profile</div>
-      <h2 class="h2 rv d1">Operations at Citi.<br><em>Founder mode</em> everywhere else.</h2>
-      <p class="bio rv d2">I'm Rucha, from Pune. For 1.8 years I worked in fraud operations at <b>Citi</b>, was promoted to SME, and was the <b>youngest Employee Engagement Committee head</b> at the Pune site. Alongside, I co-manage an <b>Airbnb studio</b> and built <b>Unposted</b> with AI. Now I'm doing my PGP in HR &amp; Organisational Strategy at <b>Masters' Union</b> on a ₹12.1 lakh merit scholarship.</p>
-      <div class="tiles">
-        <div class="tile rv d1"><div class="n" data-count="50" data-suf="%">50%</div><div class="t">faster case turnaround across 43+ portfolios</div><svg viewBox="0 0 100 26" preserveAspectRatio="none"><polyline points="0,4 20,7 40,9 60,15 80,19 100,23"/></svg></div>
-        <div class="tile rv d2"><div class="n" data-count="113" data-suf="%">113%</div><div class="t">of team average: 123+ cases, 100% accuracy</div><svg viewBox="0 0 100 26" preserveAspectRatio="none"><polyline points="0,22 20,18 40,19 60,12 80,8 100,3"/></svg></div>
-        <div class="tile rv d3"><div class="n" data-count="3">3</div><div class="t">Citi performance awards in 2025</div><svg viewBox="0 0 100 26" preserveAspectRatio="none"><polyline points="0,22 33,22 34,15 66,15 67,8 100,8"/></svg></div>
-        <div class="tile rv d4"><div class="n" data-count="9.87" data-dec="2">9.87</div><div class="t">BBA CGPA, Rank 1 for 3 semesters</div><svg viewBox="0 0 100 26" preserveAspectRatio="none"><polyline points="0,14 20,10 40,11 60,6 80,5 100,3"/></svg></div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- 3 · WORK 01–03: at the desk -->
 <section class="work" id="work">
   <div class="work-pin">
+    <div class="prof">
+      <video class="desk-vid" src="img/desk-loop.mp4" poster="img/pose/desk-laptop.webp" muted loop playsinline autoplay preload="metadata" aria-label="Rucha working at her laptop"></video>
+      <div class="lbl mono">Profile</div>
+      <h2 class="h2 pr-h">Operations at Citi.<br><em>Founder mode</em> everywhere else.</h2>
+      <p class="bio">From Pune. <b>1.8 years at Citi</b> in fraud operations, promoted to SME and the <b>youngest Employee Engagement Committee head</b> at the Pune site. I co-run an <b>Airbnb studio</b>, built <b>Unposted</b>, and now do my PGP in HR &amp; Organisational Strategy at <b>Masters' Union</b> on a ₹12.1 lakh merit scholarship.</p>
+      <div class="tiles">
+        <div class="tile rv d1"><div class="n" data-count="50" data-suf="%">50%</div><div class="t">faster case turnaround</div></div>
+        <div class="tile rv d2"><div class="n" data-count="113" data-suf="%">113%</div><div class="t">of team average, 100% accuracy</div></div>
+        <div class="tile rv d3"><div class="n" data-count="3">3</div><div class="t">Citi awards in 2025</div></div>
+        <div class="tile rv d4"><div class="n" data-count="9.87" data-dec="2">9.87</div><div class="t">BBA CGPA, Rank 1</div></div>
+      </div>
+    </div>
+    <div class="wright">
     <div class="work-head">
-      <div><div class="mono" style="color:var(--red)">Selected work</div><h2 class="h2" style="font-size:clamp(40px,4.4vw,64px)">Three things I made work.</h2></div>
+      <div><div class="mono" style="color:var(--red)">Selected work</div><h2 class="h2" style="font-size:clamp(34px,3.4vw,52px)">Three things I made work.</h2></div>
       <div class="count"><span id="wc">01</span><small> / 03</small></div>
     </div>
-
     <div class="proj-stack m-order">
       <article class="proj on" data-i="0">
         <div class="tag mono">01 · Citi · Process &amp; ops</div>
@@ -555,7 +600,7 @@ a{color:inherit}
       </div>
     </div>
 
-    <div class="desk"><video class="desk-vid" src="img/desk-loop.mp4" poster="img/pose/desk-laptop.webp" muted loop playsinline autoplay preload="metadata" aria-label="Rucha working at her laptop"></video></div>
+    </div>
     <div class="dots"><i class="on"></i><i></i><i></i></div>
   </div>
 </section>
@@ -689,14 +734,13 @@ a{color:inherit}
       <div>
         <div class="lbl mono rv">Credentials &amp; wins</div>
         <h2 class="h2 blurin">On paper, <em>too.</em></h2>
+      </div>
         <div class="cnt">
           <div class="cn rv"><div class="n">9.87</div><div class="t">CGPA, BBA</div></div>
           <div class="cn rv d1"><div class="n">₹12.1L</div><div class="t">merit scholarship, Masters' Union</div></div>
           <div class="cn rv d2"><div class="n">3</div><div class="t">Citi performance awards</div></div>
           <div class="cn rv d3"><div class="n">100%</div><div class="t">Financial Modelling &amp; Valuation</div></div>
         </div>
-      </div>
-      <div class="chin rv"><img src="img/pose/standing-front.webp" alt="Rucha standing, smiling" loading="lazy"></div>
     </div>
 
     <div class="car-wrap" aria-label="Certificates">
@@ -713,19 +757,16 @@ a{color:inherit}
       <div class="row"><div class="yy">2024</div><div><h4>Management Consulting &amp; Advanced Excel · JobAaj Learning</h4><p>Certification</p></div><span class="pill2">Certified</span></div>
       <div class="row"><div class="yy">2019</div><div><h4>CBSE merit certificate · 100/100 in Social Science</h4><p>Class X, 95% overall</p></div><span class="pill2">Merit</span></div>
     </div>
-  </div>
-</section>
 
-<!-- 9 · BEYOND: tap to flip -->
-<section class="beyond" id="beyond">
-  <div class="wrap">
-    <div class="lbl mono rv">Off the clock</div>
-    <h2 class="h2 blurin">Things you'd learn<br>over <em>chai.</em></h2>
-    <div class="flips">
+    <div class="otc" id="beyond">
+      <div class="lbl mono rv">Off the clock</div>
+      <h3 class="h3o blurin">Things you'd learn over <em>chai.</em></h3>
+      <div class="flips">
       <button class="flip c1 rv" type="button"><div class="fi"><div class="ff"><span class="tap">TAP</span><div class="n">Black belt</div><h4>Taekwondo</h4></div><div class="fb">Dan 1 black belt, and Silver at the 2nd Open National Taekwondo Championship, 2018.</div></div></button>
       <button class="flip c2 rv d1" type="button"><div class="fi"><div class="ff"><span class="tap">TAP</span><div class="n">4× champ</div><h4>Carrom</h4></div><div class="fb">District carrom champion 4 years running, MIT-WPU Synergy 2023 winner, and a player in Citi Pune's corporate championship.</div></div></button>
       <button class="flip c3 rv d2" type="button"><div class="fi"><div class="ff"><span class="tap">TAP</span><div class="n">73K views</div><h4>Dance &amp; art</h4></div><div class="fb">My "Khairiyat" dance video has 73K views. 7+ years of dance, 5+ of art, 12 awards. My MIT-WPU admission guides on YouTube have 10K and 12K views.</div></div></button>
       <button class="flip c4 rv d3" type="button"><div class="fi"><div class="ff"><span class="tap">TAP</span><div class="n">1,755</div><h4>readers of my article</h4></div><div class="fb">"Women in Leadership: Not a Question of Capability, But Visibility", on CXO Samvaad. 35% of readers were senior leaders.</div></div></button>
+    </div>
     </div>
   </div>
 </section>
@@ -735,7 +776,10 @@ a{color:inherit}
   <div class="lt" aria-hidden="true">LET'S<br>TALK</div>
   <div class="ct-in">
     <div class="ct-l rv"><p>Building something and need someone who can run the numbers and the room? I'd love to hear about it.</p></div>
-    <div class="ct-me"><img src="img/pose/standing-front.webp" alt="Rucha standing, smiling" loading="lazy"></div>
+    <div class="ct-me"><img id="ctme" src="img/pose/standing-front.webp" alt="Rucha pointing you to her contact details" loading="lazy">
+      <svg class="ct-arrow" viewBox="0 0 220 120" aria-hidden="true"><path d="M8 92 C 60 20, 140 10, 200 46" fill="none" stroke="#E2A6AE" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 9"/><path d="M186 30 L204 48 L180 58" fill="none" stroke="#E2A6AE" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="ct-tip mono">Reach me here</span>
+    </div>
     <div class="ct-card rv d1">
       <h3>Say hi</h3>
       <a href="mailto:rucha.khandagale2027@mastersunion.org"><span>rucha.khandagale2027@mastersunion.org</span><small>EMAIL</small></a>
@@ -765,6 +809,7 @@ a{color:inherit}
     walker.classList.add('vid'); wv.playbackRate=1.15;
     setTimeout(function(){ var pr=wv.play(); if(pr&&pr.catch)pr.catch(function(){walker.classList.remove('vid')}); },2100);
     wv.addEventListener('error',function(){walker.classList.remove('vid')},true);
+    wv.addEventListener('ended',function(){walker.classList.add('end')});
   }
 
   /* speech bubble types after she faces you */
@@ -807,8 +852,22 @@ a{color:inherit}
 
   /* ventures rail arrows */
   var rail=document.getElementById('rail');
-  document.getElementById('next').onclick=function(){rail.scrollBy({left:380,behavior:'smooth'})};
-  document.getElementById('prev').onclick=function(){rail.scrollBy({left:-380,behavior:'smooth'})};
+  /* auto-drift: cards loop slowly to the left; pauses on hover, touch or arrow click */
+  [].slice.call(rail.children).forEach(function(c){var k=c.cloneNode(true);k.setAttribute('aria-hidden','true');rail.appendChild(k)});
+  var hold=0, rlast=0, rx=0, rhover=false;
+  rail.addEventListener('mouseenter',function(){rhover=true}); rail.addEventListener('mouseleave',function(){rhover=false});
+  rail.addEventListener('touchstart',function(){hold=Date.now()+4000},{passive:true});
+  function drift(ts){
+    var dt=rlast?Math.min(64,ts-rlast):16; rlast=ts;
+    if(!rhover && Date.now()>hold && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+      var half=rail.scrollWidth/2; rx+=dt*0.045; if(rx>=half)rx-=half; rail.scrollLeft=rx;
+    } else rx=rail.scrollLeft;
+    requestAnimationFrame(drift);
+  }
+  requestAnimationFrame(drift);
+  function jump(d){hold=Date.now()+3500; var half=rail.scrollWidth/2, t=rail.scrollLeft+d; if(t<0){rail.scrollLeft+=half;t+=half} if(t>=half){rail.scrollLeft-=half;t-=half} rail.scrollTo({left:t,behavior:'smooth'})}
+  document.getElementById('next').onclick=function(){jump(380)};
+  document.getElementById('prev').onclick=function(){jump(-380)};
 
   /* orbit pills */
   var fo=["Process redesign","MIS & dashboards","Financial modelling","Market research","Vendor negotiation","Sales & GTM","Building with AI","Pitching & storytelling"];
@@ -843,7 +902,7 @@ a{color:inherit}
     var y=window.scrollY;
     nav.classList.toggle('show', y>vh()*.7);
     var cur=-1; secs.forEach(function(s,i){ if(s && s.getBoundingClientRect().top<vh()*.45) cur=i; });
-    if(document.getElementById('path').getBoundingClientRect().top<vh()*.45 && document.getElementById('proof').getBoundingClientRect().top>vh()*.45) cur=3;
+    if(document.getElementById('path').getBoundingClientRect().top<vh()*.45 && document.getElementById('proof').getBoundingClientRect().top>vh()*.45) cur=2;
     links.forEach(function(a,i){a.classList.toggle('on',i===cur)});
     if(window.innerWidth>860){
       var wi=Math.floor(prog(work)*3);
