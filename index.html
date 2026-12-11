@@ -96,15 +96,12 @@ a{color:inherit}
 @keyframes faceIn{to{opacity:1}}
 @keyframes look{0%,40%{opacity:1}48%,78%{opacity:0}86%,100%{opacity:1}}
 .p-vid{display:none}
-.walker.vid{aspect-ratio:400/890;height:97vh;transform:none;animation:none}
-.p-arms{display:none}
-.walker.vid .p-arms{display:block;position:absolute;left:50%;bottom:0;height:100%;width:auto;max-width:none;inset:auto auto 0 50%;transform:translateX(-55.7%);opacity:0;transition:opacity .6s ease .45s;object-fit:contain}
-.walker.vid .p-vid{transition:transform 1s cubic-bezier(.5,0,.2,1),opacity .5s ease .55s;transform-origin:50% 0}
-.walker.vid.end .p-vid{transform:scale(1.9);opacity:0}
-.walker.vid.end .p-arms{opacity:1}
+.walker.vid{aspect-ratio:490/700;height:97vh;transform:none;animation:none}
+
+
 .walker.vid .bob{display:none}
 .walker.vid .p-vid{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:bottom}
-.walker.vid .bubble{right:90%;top:14vh}
+.walker.vid .bubble{right:88%;top:12vh}
 .walker.vid .shadow{width:30%}
 .shadow{position:absolute;bottom:0;left:50%;width:46%;height:26px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(0,0,0,.35),transparent);opacity:0;animation:fade .6s ease 4s forwards}
 
@@ -500,7 +497,6 @@ a{color:inherit}
           <img class="p-front" src="img/pose/arms-crossed.webp" alt="" aria-hidden="true">
         </div>
         <video class="p-vid" id="walkvid" muted playsinline preload="auto" aria-hidden="true"><source src="img/walk-in.webm" type="video/webm"></video>
-        <img class="p-arms" src="img/pose/arms-crossed.webp" alt="" aria-hidden="true">
         <div class="shadow"></div>
         <div class="bubble" role="note">
           <div class="who"><span class="mono">Rucha</span><span class="mono">● live</span></div>
@@ -806,7 +802,7 @@ a{color:inherit}
   var wv=document.getElementById('walkvid'), walker=document.querySelector('.walker');
   var apple=/Apple/.test(navigator.vendor||'') || /iPhone|iPad/.test(navigator.userAgent);
   if(!apple && wv.canPlayType('video/webm; codecs="vp9"')!=='' && !matchMedia('(prefers-reduced-motion: reduce)').matches){
-    walker.classList.add('vid'); wv.playbackRate=1.15;
+    walker.classList.add('vid'); wv.playbackRate=1.2;
     setTimeout(function(){ var pr=wv.play(); if(pr&&pr.catch)pr.catch(function(){walker.classList.remove('vid')}); },2100);
     wv.addEventListener('error',function(){walker.classList.remove('vid')},true);
     wv.addEventListener('ended',function(){walker.classList.add('end')});
