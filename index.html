@@ -214,6 +214,8 @@ a{color:inherit}
 /* ---------- VENTURES ---------- */
 .vent{padding:100px 0 80px}
 .vc .ph{height:230px;background-color:var(--wine)}
+.vc .doc{display:block;width:100%;border:0;padding:0;background-size:cover;background-position:center top;position:relative;cursor:zoom-in}
+.doc span{position:absolute;right:14px;bottom:14px;padding:8px 14px;border-radius:99px;background:var(--wine);color:var(--blush);font:700 14px var(--body)}
 .vc .ph svg{width:100%;height:100%;display:block}
 .vc .big{font-family:var(--disp);font-size:44px;line-height:1.05;color:var(--y);margin:10px 0 8px}
 .vc p{font-size:16px;line-height:1.45;color:#E6D3D4}
@@ -226,6 +228,7 @@ a{color:inherit}
 .pan:nth-child(3){background:radial-gradient(90% 70% at 50% 35%,#C98791,#7A2438 80%)}
 .pan.on{flex-grow:3.6}
 .pan .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+.pan .bg.face{object-position:48% 12%}
 .pan .pose{position:absolute;left:50%;bottom:0;height:92%;width:auto;max-width:none;transform:translateX(-50%);transition:left .7s cubic-bezier(.3,.9,.3,1)}
 .pan.on .pose{left:73%}
 .pan::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(62,15,28,0) 35%,rgba(26,9,16,.88) 92%)}
@@ -359,7 +362,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--rose);outline-offse
   .work-top .desk-vid{width:104px}.work-top{gap:16px}
   .boxes{grid-template-columns:1fr}
   .vc{flex-basis:84vw}.vent-top{flex-direction:column;align-items:flex-start}
-  .pans{flex-direction:column;height:690px;gap:10px}.pan.on{flex-grow:4.4}.pan b,.pan .pt{transition:none}.pan b{font-size:40px}.pan.on b{font-size:92px}.pan .pt{bottom:14px;left:18px}.pan:not(.on) .pose{left:78%;height:210%;bottom:auto;top:0}.pan:not(.on) .bg{object-position:50% 45%}.pan:not(.on) i{font-size:14px;margin-top:2px}.pan .pt>span{max-width:190px;font-size:16px}.pan.on .pose{left:78%;height:88%}
+  .pans{flex-direction:column;height:690px;gap:10px}.pan.on{flex-grow:4.4}.pan b,.pan .pt{transition:none}.pan b{font-size:40px}.pan.on b{font-size:92px}.pan .pt{bottom:14px;left:18px}.pan:not(.on) .pose{left:78%;height:210%;bottom:auto;top:0}.pan:not(.on) .bg{object-position:50% 45%}.pan:not(.on) .bg.face{object-position:50% 24%}.pan:not(.on) i{font-size:14px;margin-top:2px}.pan .pt>span{max-width:190px;font-size:16px}.pan.on .pose{left:78%;height:88%}
   .mph{height:430px}.mph img{max-width:82vw;object-fit:cover}.mph .inf{padding:20px}.mph .inf b{font-size:42px}.mph .inf span{font-size:16px}
   .ostage{display:none}
   .chips-m{display:flex;flex-wrap:wrap;gap:8px;padding:24px 0 0}
@@ -478,7 +481,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--rose);outline-offse
   <div class="rail" id="rail">
     <article class="vc"><div class="ph" style="background-image:url(img/ph/popup-stall.jpg);background-position:center 30%"></div>
       <div class="bd"><div class="k mono">College jewellery venture</div><div class="big">₹1,07,119</div><p>We made this in sales in two months, from 203 orders.</p></div></article>
-    <article class="vc"><div class="ph" style="background-image:url(img/ph/v-cherry.jpg);background-position:center 20%"></div>
+    <article class="vc"><button type="button" class="ph doc" aria-label="Enlarge the Cherry Holidays internship letter" style="background-image:url(img/ph/cherry-letter.jpg)"><span>Tap to read</span></button>
       <div class="bd"><div class="k mono">Cherry Holidays · Travel startup</div><div class="big">+23%</div><p>I raised campaign engagement, led eight interns and received a full-time offer.</p></div></article>
     <article class="vc"><div class="ph" style="background-image:url(img/ph/v-moolyankan.jpg);background-position:center 40%"></div>
       <div class="bd"><div class="k mono">Moolyankan 2026 · NMIMS Mumbai</div><div class="big">1st runner-up</div><p>We competed with ten teams nationally and pitched a Hold on Bharti Airtel.</p></div></article>
@@ -496,7 +499,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--rose);outline-offse
     <h2 class="h2 blurin">People I <em>showed up for.</em></h2>
     <div class="pans" id="pans">
       <button type="button" class="pan on" aria-expanded="true"><img class="bg" src="img/ph/p-volunteers.jpg" alt="Citi Sports Fest players and organisers"><span class="pt"><b>250+</b><i>Volunteers</i><span>I led them across cities at Citi.</span></span></button>
-      <button type="button" class="pan" aria-expanded="false"><img class="pose" src="img/pose/seated-armchair.webp?v=w" alt="" loading="lazy"><span class="pt"><b>~240</b><i>Students</i><span>I taught them at school level, and their average scores rose by 30%.</span></span></button>
+      <button type="button" class="pan" aria-expanded="false"><img class="bg face" src="img/ph/p-students.jpg" alt="Rucha at Dhumal Classes" loading="lazy"><span class="pt"><b>~240</b><i>Students</i><span>I taught them at school level, and their average scores rose by 30%.</span></span></button>
       <button type="button" class="pan" aria-expanded="false"><img class="pose" src="img/pose/standing-turn.webp?v=w" alt="" loading="lazy"><span class="pt"><b>200+</b><i>Placed in jobs</i><span>I helped students get hired through my university placement committee.</span></span></button>
       <button type="button" class="pan" aria-expanded="false"><img class="pose" src="img/pose/arms-crossed.webp?v=w" alt="" loading="lazy"><span class="pt"><b>50+</b><i>Women</i><span>They learned self-defence at workshops in Pune and Chennai.</span></span></button>
     </div>
@@ -678,6 +681,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--rose);outline-offse
   $('car').innerHTML=C.map(function(x,i){return '<button type="button" class="cc'+(x[2]?' ph':'')+'" data-c="'+i+'" style="--i:'+(i*360/C.length)+'deg"><img src="img/cert/'+x[0]+'.jpg?v=5" alt="'+x[1]+'"><span>'+x[1]+'</span></button>'}).join('');
   var zm=$('zoom');
   $('car').addEventListener('click',function(e){var b=e.target.closest('.cc');if(!b)return;var x=C[+b.dataset.c];zm.querySelector('img').src='img/cert/'+x[0]+'.jpg?v=5';zm.querySelector('img').alt=x[1];zm.querySelector('p').textContent=x[1];zm.showModal()});
+  $('rail').addEventListener('click',function(e){if(!e.target.closest('.doc'))return;var i=zm.querySelector('img');i.src='img/ph/cherry-letter.jpg';i.alt='Cherry Holidays internship letter';zm.querySelector('p').textContent='Internship letter, Cherry Holidays';zm.showModal()});
   zm.addEventListener('click',function(e){if(e.target.tagName!=='IMG')zm.close()});
   document.querySelectorAll('.flip').forEach(function(f){f.addEventListener('click',function(){f.classList.toggle('on')})});
 
