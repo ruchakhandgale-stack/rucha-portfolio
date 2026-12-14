@@ -436,10 +436,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--rose);outline-offse
         <div class="bubble" role="note">
           <p class="q">"Hello, I'm Rucha. Welcome to my portfolio."</p>
           <p id="say"></p>
-          <button class="voice" id="voice" type="button" aria-label="Play Rucha's voice note">
-            <b id="vicon">▶</b><span class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span id="vtxt">Hear it from me</span>
-          </button>
-          <audio id="vaudio" preload="auto"></audio>
+          <audio id="vaudio" src="audio/intro.mp3" preload="auto"></audio>
         </div>
       </div>
     </div>
@@ -588,21 +585,16 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--rose);outline-offse
     setTimeout(talk,START+8000);
   } else setTimeout(talk,START+2300);
 
-  /* ---- speech box. VOICE: put Rucha's recording at audio/intro.mp3 and set this to true ---- */
-  var VOICE=true, au=$('vaudio'), vb=$('voice');
+  /* ---- Rucha's voice (audio/intro.mp3) plays as the walk starts. Browsers may hold sound until the
+     first click, tap or key press; then it plays on that, if the visitor is still on the first screen ---- */
+  var au=$('vaudio'), acts=['pointerdown','pointerup','touchend','keydown'], said=false;
+  au.addEventListener('playing',function(){said=true;acts.forEach(function(n){document.removeEventListener(n,speak,true)})});
+  function speak(){ if(said||window.scrollY>vh()*.6)return; var p=au.play(); if(p&&p.catch)p.catch(function(){}); }
+  setTimeout(function(){acts.forEach(function(n){document.addEventListener(n,speak,true)});speak()},START);
   var line="I figure out how the work runs, and how the people doing it feel. Scroll on, and I will show you.";
   function talk(){
     if(talked)return; talked=true; walker.classList.add('talk');
     var k=0,say=$('say'); (function type(){k+=2; say.innerHTML=line.slice(0,k)+'<span class="caret"></span>'; if(k<line.length)setTimeout(type,30)})();
-    if(VOICE){ var p=au.play(); if(p&&p.catch)p.catch(function(){
-      /* browsers block sound until the visitor touches the page */
-      document.addEventListener('pointerdown',function(e){if(!vb.contains(e.target)&&window.scrollY<vh()*.6)au.play()},{once:true}); }); }
-  }
-  if(VOICE){
-    au.src='audio/intro.mp3'; vb.classList.add('ok');
-    au.addEventListener('play',function(){vb.classList.add('play');$('vicon').textContent='❚❚';$('vtxt').textContent='Playing'});
-    ['pause','ended'].forEach(function(n){au.addEventListener(n,function(){vb.classList.remove('play');$('vicon').textContent='▶';$('vtxt').textContent='Hear it from me'})});
-    vb.addEventListener('click',function(){au.paused?au.play():au.pause()});
   }
 
   /* ---- reveal on view ---- */
