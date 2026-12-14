@@ -589,7 +589,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--rose);outline-offse
   } else setTimeout(talk,START+2300);
 
   /* ---- speech box. VOICE: put Rucha's recording at audio/intro.mp3 and set this to true ---- */
-  var VOICE=false, au=$('vaudio'), vb=$('voice');
+  var VOICE=true, au=$('vaudio'), vb=$('voice');
   var line="I figure out how the work runs, and how the people doing it feel. Scroll on, and I will show you.";
   function talk(){
     if(talked)return; talked=true; walker.classList.add('talk');
