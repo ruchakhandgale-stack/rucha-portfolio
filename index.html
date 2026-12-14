@@ -162,6 +162,13 @@ a{color:inherit}
 
 /* ---------- opening: people meet strategy ---------- */
 .ld{animation:ldOut .7s cubic-bezier(.7,0,.2,1) 3.1s forwards}
+.hold{overflow:hidden}.hold .ld,.hold .hero,.hold .hero *{animation-play-state:paused!important}
+.gate{position:fixed;inset:0;z-index:101;border:0;padding:0;background:none;cursor:pointer;outline:0}
+.gate[hidden]{display:none}
+.gate span{position:absolute;left:50%;bottom:13vh;transform:translateX(-50%);white-space:nowrap;background:var(--rose);color:var(--ink);font:700 18px var(--body);padding:16px 34px;border-radius:999px;animation:gateIn .45s ease both,gatePulse 1.6s ease-in-out .5s infinite}
+.gate:hover span,.gate:focus-visible span{background:#fff}
+@keyframes gateIn{from{opacity:0}}
+@keyframes gatePulse{50%{box-shadow:0 0 0 12px rgba(226,166,174,.18)}}
 .ld svg{width:min(760px,92vw);height:auto;overflow:visible}
 .ld .pp{animation:inL 1.1s cubic-bezier(.2,.8,.2,1) both,meetL .5s cubic-bezier(.6,0,.9,.4) 1.35s forwards}
 .ld .ss{animation:inR 1.1s cubic-bezier(.2,.8,.2,1) both,meetR .5s cubic-bezier(.6,0,.9,.4) 1.35s forwards}
@@ -401,6 +408,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--rose);outline-offse
   </svg>
   <div class="ld-s">Where people meet strategy.</div>
 </div>
+<button class="gate" id="gate" type="button" hidden><span>Tap to enter</span></button>
 
 <nav class="nav" id="nav" aria-label="Sections">
   <span class="rk">RK</span>
@@ -574,23 +582,43 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--rose);outline-offse
   var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---- walk-in: transparent video in Chrome, Edge and Firefox; photo walk-in elsewhere ---- */
-  var wv=$('walkvid'), walker=document.querySelector('.walker'), talked=false, START=calm?0:3200;
+  var wv=$('walkvid'), walker=document.querySelector('.walker'), talked=false, walkOn;
   var apple=/Apple/.test(navigator.vendor||'') || /iPhone|iPad/.test(navigator.userAgent);
   function still(){walker.classList.remove('vid'); setTimeout(talk,2300)}
   if(!apple && !calm && wv.canPlayType('video/webm; codecs="vp9"')!==''){
     walker.classList.add('vid'); wv.playbackRate=1.2;
-    setTimeout(function(){var p=wv.play(); if(p&&p.catch)p.catch(still)},START);
+    walkOn=function(){var p=wv.play(); if(p&&p.catch)p.catch(still); setTimeout(talk,8000)};
     wv.addEventListener('timeupdate',function(){if(wv.currentTime>5.2)talk()});   /* arms are folded */
     wv.addEventListener('ended',talk); wv.addEventListener('error',still,true);
-    setTimeout(talk,START+8000);
-  } else setTimeout(talk,START+2300);
+  } else walkOn=function(){setTimeout(talk,2300)};
 
-  /* ---- Rucha's voice (audio/intro.mp3) plays as the walk starts. Browsers may hold sound until the
-     first click, tap or key press; then it plays on that, if the visitor is still on the first screen ---- */
-  var au=$('vaudio'), acts=['pointerdown','pointerup','touchend','keydown'], said=false;
-  au.addEventListener('playing',function(){said=true;acts.forEach(function(n){document.removeEventListener(n,speak,true)})});
-  function speak(){ if(said||window.scrollY>vh()*.6)return; var p=au.play(); if(p&&p.catch)p.catch(function(){}); }
-  setTimeout(function(){acts.forEach(function(n){document.addEventListener(n,speak,true)});speak()},START);
+  /* ---- Rucha's voice (audio/intro.mp3) starts with the walk. Near the end of the opening animation we
+     test whether the browser allows sound. If not, "Tap to enter" holds everything until one tap, so voice
+     and walk still start together. Nobody is stuck: it carries on silently after 12 seconds. ---- */
+  var au=$('vaudio'), gate=$('gate'), root=document.documentElement, acts=['pointerdown','pointerup','touchend','keydown'], said=false, held=false;
+  function speak(){
+    if(said||window.scrollY>vh()*.6)return;
+    au.volume=1; au.currentTime=0; var p=au.play();
+    if(p&&p.then)p.then(function(){said=true;acts.forEach(function(n){document.removeEventListener(n,speak,true)})},function(){});
+  }
+  function go(){ started=true; walkOn(); acts.forEach(function(n){document.addEventListener(n,speak,true)}); speak(); }
+  var started=false, timer;
+  function release(tap){
+    if(!held)return; held=false; clearTimeout(timer);
+    if(tap){var p=au.play(); if(p&&p.catch)p.catch(function(){}); au.pause()}   /* unlocks sound inside the tap */
+    gate.hidden=true; root.classList.remove('hold'); setTimeout(go,600);
+  }
+  function probe(){
+    var t=setTimeout(go,600), p; au.volume=0; p=au.play();
+    if(p&&p.then)p.then(function(){if(!started){au.pause();au.currentTime=0}},function(e){
+      if(started||!e||e.name!=='NotAllowedError')return;
+      clearTimeout(t); held=true; root.classList.add('hold'); gate.hidden=false; gate.focus({preventScroll:true});
+      timer=setTimeout(release,12000);
+    });
+  }
+  gate.addEventListener('click',function(){release(true)});
+  if(calm)setTimeout(go,0);
+  else { var an=document.querySelector('.ld').getAnimations?document.querySelector('.ld').getAnimations()[0]:null; setTimeout(probe,Math.max(0,2600-((an&&an.currentTime)||0))); }
   var line="I figure out how the work runs, and how the people doing it feel. Scroll on, and I will show you.";
   function talk(){
     if(talked)return; talked=true; walker.classList.add('talk');
