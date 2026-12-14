@@ -288,7 +288,7 @@ a{color:inherit}
 /* ---------- PROOF ---------- */
 .cred{background:var(--paper);color:var(--ink);padding:100px 0 90px;overflow:hidden;position:relative}
 .cred .lbl{color:var(--merlot)}.cred .h2 em{color:var(--merlot)}
-.car-wrap{--R:932px;height:440px;perspective:2000px;margin:20px 0 8px;position:relative}
+.car-wrap{--R:1010px;height:440px;perspective:2000px;margin:20px 0 8px;position:relative}
 .car{position:absolute;left:50%;top:50%;width:480px;height:372px;margin:-186px 0 0 -240px;transform-style:preserve-3d;animation:car 56s linear infinite}
 .car-wrap:hover .car,.car-wrap:focus-within .car{animation-play-state:paused}
 @keyframes car{from{transform:translateZ(calc(var(--R)*-1)) rotateY(0)}to{transform:translateZ(calc(var(--R)*-1)) rotateY(-360deg)}}
@@ -369,7 +369,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--rose);outline-offse
   .chips-m button{background:var(--wine);color:var(--blush);border:2px solid transparent;font:700 13.5px var(--body);padding:11px 14px;border-radius:999px;cursor:pointer}
   .chips-m button.p{background:var(--rose);color:var(--wine)}
   .orb>div:last-child{display:flex;flex-direction:column}.chips-m{order:2}.pf{order:1;position:sticky;top:64px;z-index:5;min-height:236px;padding:22px;margin-top:20px}.pf .b{font-size:42px}.pf p{font-size:16px}
-  .car-wrap{--R:526px;height:290px;perspective:1300px}.car{width:270px;height:230px;margin:-115px 0 0 -135px}.cc span{font-size:12px;height:38px}.cc img{height:calc(100% - 38px);padding:6px}
+  .car-wrap{--R:570px;height:290px;perspective:1300px}.car{width:270px;height:230px;margin:-115px 0 0 -135px}.cc span{font-size:12px;height:38px}.cc img{height:calc(100% - 38px);padding:6px}
   .ribbon{padding-left:20px;gap:12px}.ribbon .mtrack span{font-size:16px}.ribbon .mtrack span::after{margin:0 18px}
   .flip{height:260px}.flips{gap:12px}.ff h4{font-size:19px}.ff .cap{padding:0 12px;height:64px}.ff .pic{bottom:64px}.ff .cap{flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;height:80px!important}.ff .pic{bottom:80px!important}.ff .tap{padding:5px 9px;font-size:10px}
   .fb{padding:16px}.fb b{font-size:32px}.fb span{font-size:14px}
@@ -537,9 +537,6 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--rose);outline-offse
     <div class="car-wrap" aria-label="Certificates"><div class="car" id="car"></div></div>
     <div class="mono zh">Tap a certificate to enlarge it</div>
     <dialog id="zoom"><button type="button" aria-label="Close">×</button><img alt=""><p></p></dialog>
-    <div class="cnt">
-      <div class="cn rv"><div class="n">₹12,11,892</div><div class="t">Rajni Thethi merit scholarship, Masters' Union</div></div>
-    </div>
     <div class="otc" id="beyond">
       <div class="lbl mono rv">Off the clock</div>
       <h3 class="h3o blurin">Things you would learn over <em>chai.</em></h3>
@@ -676,7 +673,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--rose);outline-offse
   var rs=tools.map(function(t){return '<span>'+t+'</span>'}).join('');$('rib').innerHTML=rs+rs;
 
   /* ---- certificates ---- */
-  var C=[["citi-awards","Two Delivers with Pride awards, Citi",1],["cert-cbse-merit-2019","Top 0.1% in India, Social Science"],["award-red-carpet","Drives Value for Clients award, Citi",1],["cert-financial-modelling-2025","Financial Modelling, 100% score"],["cert-best-placement-2024","Best in Placement, 2024"],["cert-taekwondo-dan1-2018","Taekwondo black belt, Kukkiwon, 2018"],["cert-atp-tata-open","Tata Open Maharashtra internship"],["cert-cherry-holidays-2024","Cherry Holidays internship, 2024"],["cert-sebi-2025","SEBI Investor Awareness Test, 2025"],["cert-mitwpu-carrom-2023","University carrom winner, 2023"],["cert-agneyam-poster-2024","Poster-making winner, 2024"],["cert-sakal-drawing-2013","Second place in drawing, 2013"]];
+  var C=[["cert-masters-union-scholarship-2026","30% scholarship of ₹9,82,615, Masters' Union"],["citi-awards","Two Delivers with Pride awards, Citi",1],["cert-cbse-merit-2019","Top 0.1% in India, Social Science"],["award-red-carpet","Drives Value for Clients award, Citi",1],["cert-financial-modelling-2025","Financial Modelling, 100% score"],["cert-best-placement-2024","Best in Placement, 2024"],["cert-taekwondo-dan1-2018","Taekwondo black belt, Kukkiwon, 2018"],["cert-atp-tata-open","Tata Open Maharashtra internship"],["cert-cherry-holidays-2024","Cherry Holidays internship, 2024"],["cert-sebi-2025","SEBI Investor Awareness Test, 2025"],["cert-mitwpu-carrom-2023","University carrom winner, 2023"],["cert-agneyam-poster-2024","Poster-making winner, 2024"],["cert-sakal-drawing-2013","Second place in drawing, 2013"]];
   $('car').innerHTML=C.map(function(x,i){return '<button type="button" class="cc'+(x[2]?' ph':'')+'" data-c="'+i+'" style="--i:'+(i*360/C.length)+'deg"><img src="img/cert/'+x[0]+'.jpg?v=6" alt="'+x[1]+'"><span>'+x[1]+'</span></button>'}).join('');
   var zm=$('zoom');
   $('car').addEventListener('click',function(e){var b=e.target.closest('.cc');if(!b)return;var x=C[+b.dataset.c];zm.querySelector('img').src='img/cert/'+x[0]+'.jpg?v=6';zm.querySelector('img').alt=x[1];zm.querySelector('p').textContent=x[1];zm.showModal()});
