@@ -453,7 +453,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--rose);outline-offse
   <div class="wrap">
     <div class="work-top rv">
       <video class="desk-vid" src="img/desk-loop.mp4?v=w" poster="img/pose/desk-laptop.webp?v=w" muted loop playsinline autoplay preload="metadata" aria-label="Rucha working at her laptop"></video>
-      <div><div class="lbl mono">My work</div><h2 class="h2">Three things I <em>made work.</em></h2></div>
+      <div><h2 class="h2">Three things I <em>made work.</em></h2></div>
     </div>
     <div class="boxes">
       <article class="bx rv">
@@ -596,7 +596,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--rose);outline-offse
     if(p&&p.then)p.then(function(){said=true;acts.forEach(function(n){document.removeEventListener(n,speak,true)})},function(){});
   }
   setTimeout(function(){ walkOn(); acts.forEach(function(n){document.addEventListener(n,speak,true)}); speak(); },calm?0:3200);
-  var line="I figure out how the work runs, and how the people doing it feel. Scroll on, and I will show you.";
+  var line="Thank you for stopping by. I enjoy improving how work runs and how people feel while doing it. Please scroll down. I would love to show you how.";
   function talk(){
     if(talked)return; talked=true; walker.classList.add('talk');
     var k=0,say=$('say'); (function type(){k+=2; say.innerHTML=line.slice(0,k)+'<span class="caret"></span>'; if(k<line.length)setTimeout(type,30)})();
